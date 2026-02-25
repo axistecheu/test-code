@@ -1,0 +1,9 @@
+# Helm chart with real-world issues
+
+apiVersion: v2
+name: myapp
+description: A Helm chart for myapp
+type: application
+# HELM ISSUE: Hardcoded version
+version: 1.0.0
+appVersion: "1.0.0"
