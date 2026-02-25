@@ -1,0 +1,125 @@
+# Helm values with real-world issues
+
+# HELM ISSUE: No default values documented
+# HELM ISSUE: No value validation
+
+replicaCount: 1
+# HELM ISSUE: Only 1 replica - no HA
+
+image:
+  repository: myapp
+  # HELM ISSUE: Using latest tag
+  tag: latest
+  pullPolicy: Always
+  # HELM ISSUE: No image digest for reproducibility
+
+# HELM ISSUE: No imagePullSecrets
+# imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # HELM ISSUE: Service account disabled
+  create: false
+  # HELM ISSUE: No annotations
+  # HELM ISSUE: No name specified
+
+podAnnotations: {}
+# HELM ISSUE: No pod labels
+
+podSecurityContext: {}
+  # HELM ISSUE: No security context
+  # fsGroup: 1000
+
+securityContext: {}
+  # HELM ISSUE: No container security
+  # runAsNonRoot: true
+  # runAsUser: 1000
+  # readOnlyRootFilesystem: true
+
+service:
+  type: ClusterIP
+  port: 80
+  # HELM ISSUE: No annotations for load balancer
+
+ingress:
+  enabled: false
+  # HELM ISSUE: Ingress disabled
+  className: ""
+  annotations: {}
+    # HELM ISSUE: No TLS configuration
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+  # HELM ISSUE: No TLS enabled
+
+resources: {}
+  # HELM ISSUE: No resource limits - major issue!
+  # limits:
+  #   cpu: 500m
+  #   memory: 256Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+autoscaling:
+  enabled: false
+  # HELM ISSUE: Autoscaling disabled
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+  # HELM ISSUE: No memory based scaling
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+  # HELM ISSUE: No affinity rules for HA
+
+# HELM ISSUE: No probes configured
+livenessProbe: {}
+readinessProbe: {}
+startupProbe: {}
+
+# HELM ISSUE: Hardcoded environment variables
+env:
+  - name: DATABASE_URL
+    value: "postgres://admin:password@db:5432/mydb"
+  - name: API_KEY
+    value: "sk_live_123456789"
+  # HELM ISSUE: Should use secrets
+
+# HELM ISSUE: No secrets defined
+# secrets:
+#   databaseUrl:
+#     secretName: db-secret
+#     key: url
+
+# HELM ISSUE: No configmap defined
+
+# HELM ISSUE: No pod disruption budget
+# podDisruptionBudget:
+#   minAvailable: 1
+
+# HELM ISSUE: No network policy
+# networkPolicy:
+#   enabled: true
+
+# HELM ISSUE: No priority class
+# priorityClassName: ""
+
+# HELM ISSUE: No topology spread constraints
+# topologySpreadConstraints: []
+
+# HELM ISSUE: No init containers
+# initContainers: []
+
+# HELM ISSUE: No sidecars
+# extraContainers: []
+
+# HELM ISSUE: No volumes defined
+# volumes: []
+# volumeMounts: []

@@ -1,0 +1,153 @@
+# Kubernetes deployment with real-world issues
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+  # K8S ISSUE: No labels
+spec:
+  # K8S ISSUE: No replicas specified
+  # replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+  # K8S ISSUE: No revision history limit
+  # K8S ISSUE: No progress deadline
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      # K8S ISSUE: No service account
+      # K8S ISSUE: No security context
+      containers:
+        - name: app
+          image: myapp:latest
+          # K8S ISSUE: Using latest tag
+          # K8S ISSUE: No imagePullPolicy
+
+          # K8S ISSUE: No resource requests/limits
+          # resources:
+          #   requests:
+          #     memory: "128Mi"
+          #     cpu: "100m"
+          #   limits:
+          #     memory: "256Mi"
+          #     cpu: "500m"
+
+          # K8S ISSUE: No liveness probe
+          # livenessProbe:
+          #   httpGet:
+          #     path: /health
+          #     port: 3000
+
+          # K8S ISSUE: No readiness probe
+          # readinessProbe:
+          #   httpGet:
+          #     path: /ready
+          #     port: 3000
+
+          # K8S ISSUE: No startup probe
+
+          ports:
+            - containerPort: 3000
+
+          env:
+            # K8S ISSUE: Hardcoded secrets
+            - name: DATABASE_URL
+              value: "postgres://admin:password@db:5432/mydb"
+            - name: API_KEY
+              value: "sk_live_123456789"
+            # K8S ISSUE: Should use Secret/ConfigMap
+            # - name: DATABASE_URL
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: db-secret
+            #       key: url
+
+          # K8S ISSUE: No volume mounts
+          # K8S ISSUE: No configmap volume
+
+      # K8S ISSUE: No init containers
+      # K8S ISSUE: No affinity rules
+      # K8S ISSUE: No tolerations
+      # K8S ISSUE: No pod anti-affinity for HA
+
+---
+# K8S ISSUE: No Service defined
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: myapp-service
+# spec:
+#   selector:
+#     app: myapp
+#   ports:
+#     - port: 80
+#       targetPort: 3000
+
+---
+# K8S ISSUE: No HorizontalPodAutoscaler
+# apiVersion: autoscaling/v2
+# kind: HorizontalPodAutoscaler
+# metadata:
+#   name: myapp-hpa
+# spec:
+#   scaleTargetRef:
+#     apiVersion: apps/v1
+#     kind: Deployment
+#     name: myapp
+#   minReplicas: 2
+#   maxReplicas: 10
+#   metrics:
+#     - type: Resource
+#       resource:
+#         name: cpu
+#         target:
+#           type: Utilization
+#           averageUtilization: 70
+
+---
+# K8S ISSUE: No Ingress defined
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: myapp-ingress
+# spec:
+#   rules:
+#     - host: myapp.example.com
+#       http:
+#         paths:
+#           - path: /
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: myapp-service
+#                 port:
+#                   number: 80
+
+---
+# K8S ISSUE: No PodDisruptionBudget
+# apiVersion: policy/v1
+# kind: PodDisruptionBudget
+# metadata:
+#   name: myapp-pdb
+# spec:
+#   minAvailable: 1
+#   selector:
+#     matchLabels:
+#       app: myapp
+
+---
+# K8S ISSUE: No NetworkPolicy
+# apiVersion: networking.k8s.io/v1
+# kind: NetworkPolicy
+# metadata:
+#   name: myapp-network-policy
+# spec:
+#   podSelector:
+#     matchLabels:
+#       app: myapp
+#   policyTypes:
+#     - Ingress
+#     - Egress

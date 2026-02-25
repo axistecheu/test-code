@@ -1,0 +1,92 @@
+# GitHub Actions CI/CD with real-world issues
+
+name: CI/CD Pipeline
+
+# CI/CD ISSUE: Triggers on all branches
+on:
+  push:
+    # CI/CD ISSUE: No branch filtering
+    # branches: [main, develop]
+  pull_request:
+    # CI/CD ISSUE: No branch filtering
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    # CI/CD ISSUE: No timeout
+    # timeout-minutes: 10
+
+    # CI/CD ISSUE: No concurrency control
+    # concurrency:
+    #   group: ${{ github.workflow }}-${{ github.ref }}
+    #   cancel-in-progress: true
+
+    steps:
+      # CI/CD ISSUE: No checkout step version pinning
+      - uses: actions/checkout@v3
+
+      # CI/CD ISSUE: No caching for dependencies
+      # - name: Cache node modules
+      #   uses: actions/cache@v3
+      #   with:
+      #     path: ~/.npm
+      #     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          # CI/CD ISSUE: No node-version specified
+          # CI/CD ISSUE: Not using .nvmrc
+          node-version: 'latest'
+
+      - name: Install dependencies
+        run: npm install
+        # CI/CD ISSUE: No cache usage
+        # CI/CD ISSUE: No ci command
+
+      - name: Run tests
+        run: npm test
+        # CI/CD ISSUE: No coverage report
+        # CI/CD ISSUE: No test result artifacts
+
+      - name: Build
+        run: npm run build
+        # CI/CD ISSUE: No build artifacts saved
+
+      # CI/CD ISSUE: No linting step
+      # CI/CD ISSUE: No security scanning
+      # CI/CD ISSUE: No code quality checks
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # CI/CD ISSUE: No environment protection
+    # environment: production
+
+    # CI/CD ISSUE: Deploying on all branches
+    # if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Deploy to production
+        run: |
+          # CI/CD ISSUE: Hardcoded credentials
+          echo "Deploying with API_KEY=sk_live_123456789"
+          # CI/CD ISSUE: No deployment script
+          # CI/CD ISSUE: No rollback plan
+          # CI/CD ISSUE: No health check after deploy
+
+      # CI/CD ISSUE: No notification on failure
+      # CI/CD ISSUE: No deployment tracking
+
+  # CI/CD ISSUE: No security scanning job
+  # security:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Run security scan
+  #       uses: snyk/actions/node@master
+
+  # CI/CD ISSUE: No integration tests job
+  # CI/CD ISSUE: No E2E tests job

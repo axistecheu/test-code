@@ -1,0 +1,32 @@
+# .dockerignore - INCOMPLETE
+# DOCKER ISSUE: Missing many important exclusions
+
+node_modules
+npm-debug.log
+
+# DOCKER ISSUE: Not excluding .git
+# DOCKER ISSUE: Not excluding .env files
+# DOCKER ISSUE: Not excluding Docker files themselves
+# DOCKER ISSUE: Not excluding IDE files
+# DOCKER ISSUE: Not excluding test files
+# DOCKER ISSUE: Not excluding documentation
+# DOCKER ISSUE: Not excluding logs
+
+# Should include:
+# .git
+# .gitignore
+# .env
+# .env.*
+# *.md
+# test/
+# tests/
+# __tests__/
+# coverage/
+# .vscode/
+# .idea/
+# *.log
+# Dockerfile
+# docker-compose*.yml
+# .docker/
+# Makefile
+# README*
